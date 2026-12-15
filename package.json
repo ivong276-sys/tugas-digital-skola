@@ -1,0 +1,16 @@
+{
+  "name": "sesi7-api-automation",
+  "version": "1.0.0",
+  "description": "Homework Sesi 7 - API Automation dengan Mocha (Vontya Putri Aulia)",
+  "scripts": {
+    "test": "mocha tests --timeout 60000",
+    "test:report": "mocha tests --timeout 60000 --reporter mochawesome"
+  },
+  "author": "Vontya Putri Aulia",
+  "license": "ISC",
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3"
+  }
+}

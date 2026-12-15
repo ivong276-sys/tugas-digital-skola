@@ -1,21 +1,33 @@
-# Tugas Digital Skola
+# Homework Sesi 7 - API Automation (Mocha)
 
-Repository pengumpulan tugas (homework) bootcamp Digital Skola atas nama Vontya Putri Aulia.
+Nama: **Vontya Putri Aulia**
 
-Setiap tugas disimpan di branch terpisah sesuai sesinya. Klik nama file untuk langsung membuka tugas.
+Automation test API [Belajar Bareng](https://belajar-bareng.onrender.com/documentation) menggunakan **Mocha** dan **Chai**. Semua test ada di satu file: [`tests/api.test.js`](tests/api.test.js).
 
-| Sesi | Branch | File tugas |
-| --- | --- | --- |
-| Sesi 2: Testing and Bug Management | [tugas/sesi2](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi2) | [sesi2_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/sesi2_vontya_putri_aulia.pdf) |
-| Sesi 3: Programming Fundamental | [tugas/sesi3](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi3) | [sesi3_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi3/sesi3_vontya_putri_aulia.pdf) |
-| Sesi 4: Programming Advanced | [tugas/sesi4](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi4) | [sesi4_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi4/sesi4_vontya_putri_aulia.pdf) |
-| Sesi 6: API Testing (Postman) | [tugas/sesi6](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi6) | [sesi6_vontya_putri_aulia.postman_collection.json](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json) |
-| Sesi 7: API Automation (Mocha) | [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7) | [tests/api.test.js](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi7/tests/api.test.js) |
+| No | Request | Endpoint | Assert status code | Assert response body |
+| --- | --- | --- | --- | --- |
+| 1 | POST Login | `/api/login` | 200 | ada `token` (token disimpan ke variabel `token`) |
+| 2 | GET Users | `/api/users` (header `Authorization: Bearer <token>`) | 200 | `users` berupa array dan berisi `username` |
+| 3 | POST Add User (positive case) | `/api/add-user` dengan token dan data valid | 201 | `username` sesuai data yang dikirim, pesan "User successfully added" |
+| 4 | POST Add User (negative case) | `/api/add-user` tanpa token | 401 | pesan "Token required!" |
 
-Tugas sesi 5 (Online Repository) adalah repository ini sendiri.
+## Cara menjalankan
 
-Dokumen pendukung tugas sesi 2 ada di branch tugas/sesi2: [Test Plan](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Plan.md), [Test Case](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Case.md), dan [Bug Report](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Bug_Report.md).
+Butuh Node.js versi 18 ke atas (sudah ada `fetch` bawaan).
 
-Collection Postman sesi 6 bisa langsung di-import: buka Postman, klik Import, lalu tempel link berikut https://raw.githubusercontent.com/ivong276-sys/tugas-digital-skola/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json
+```bash
+git clone -b tugas/sesi7 https://github.com/ivong276-sys/tugas-digital-skola.git
+cd tugas-digital-skola
+npm install
+npm test
+```
 
-Cara menjalankan tugas sesi 7 ada di README branch [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7).
+Untuk membuat test report HTML (mochawesome):
+
+```bash
+npm run test:report
+```
+
+Report tersimpan di `mochawesome-report/mochawesome.html`.
+
+Test ini juga dijalankan otomatis oleh GitHub Actions setiap ada push ke branch ini (lihat tab **Actions**).
