@@ -1,0 +1,130 @@
+{
+	"info": {
+		"_postman_id": "0c014a05-2073-5477-9816-876e1b0910d0",
+		"name": "Vontya Putri Aulia – Batch 13",
+		"description": "Homework Sesi 6 - API Testing (Digital Skola).\n\nUrutan menjalankan: 1) Login, 2) Get Users.\nRequest Login menyimpan token dari response ke variabel collection `token`, lalu request Get Users memakai token tersebut di header `Authorization: Bearer {{token}}`.\nSetiap request punya 2 assert: status code dan response body.\n\nDokumentasi API: https://belajar-bareng.onrender.com/documentation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "fedd31e8-13bd-5876-b302-3b184f5b2a97",
+						"type": "text/javascript",
+						"exec": [
+							"// Ambil response body dalam bentuk JSON",
+							"const jsonData = pm.response.json();",
+							"",
+							"// Assert 1: status code",
+							"pm.test('Status code is 200', function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Assert 2: response body berisi token login",
+							"pm.test('Response body berisi token login', function () {",
+							"    pm.expect(jsonData).to.have.property('token');",
+							"    pm.expect(jsonData.token).to.be.a('string').and.not.empty;",
+							"});",
+							"",
+							"// Simpan token dari response Login ke variabel collection",
+							"pm.collectionVariables.set('token', jsonData.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"belajarbareng\",\n    \"password\": \"belajarbareng\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				},
+				"description": "Login dengan akun latihan dari instruktur. Token dari response disimpan ke variabel collection `token`."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "a06ff54d-691a-503f-934e-3398274fa0c4",
+						"type": "text/javascript",
+						"exec": [
+							"// Ambil response body dalam bentuk JSON",
+							"const jsonData = pm.response.json();",
+							"",
+							"// Assert 1: status code",
+							"pm.test('Status code is 200', function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Assert 2: response body berisi daftar users",
+							"pm.test('Response body berisi daftar users', function () {",
+							"    pm.expect(jsonData.users).to.be.an('array').that.is.not.empty;",
+							"    pm.expect(jsonData.users[0]).to.have.property('username');",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/users",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"users"
+					]
+				},
+				"description": "Mengambil daftar user. Wajib memakai token dari request Login (tanpa token API membalas \"Token required!\")."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://belajar-bareng.onrender.com",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
