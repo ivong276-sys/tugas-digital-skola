@@ -1,21 +1,48 @@
-# Tugas Digital Skola
+# Homework Web UI Automation Advanced - Part 1
 
-Repository pengumpulan tugas (homework) bootcamp Digital Skola atas nama Vontya Putri Aulia.
+Nama: **Vontya Putri Aulia**
 
-Setiap tugas disimpan di branch terpisah sesuai sesinya. Klik nama file untuk langsung membuka tugas.
+Automation test halaman login [Belajar Bareng](https://belajar-bareng.onrender.com/) menggunakan **Selenium WebDriver** dan **Mocha**, dengan hook, mode headed/headless, cross-browser, dan test execution selection.
 
-| Sesi | Branch | File tugas |
-| --- | --- | --- |
-| Sesi 2: Testing and Bug Management | [tugas/sesi2](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi2) | [sesi2_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/sesi2_vontya_putri_aulia.pdf) |
-| Sesi 3: Programming Fundamental | [tugas/sesi3](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi3) | [sesi3_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi3/sesi3_vontya_putri_aulia.pdf) |
-| Sesi 4: Programming Advanced | [tugas/sesi4](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi4) | [sesi4_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi4/sesi4_vontya_putri_aulia.pdf) |
-| Sesi 6: API Testing (Postman) | [tugas/sesi6](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi6) | [sesi6_vontya_putri_aulia.postman_collection.json](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json) |
-| Sesi 7: API Automation (Mocha) | [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7) | [tests/api.test.js](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi7/tests/api.test.js) |
+Script: [`test/login.test.js`](test/login.test.js)
 
-Tugas sesi 5 (Online Repository) adalah repository ini sendiri.
+## Skenario
 
-Dokumen pendukung tugas sesi 2 ada di branch tugas/sesi2: [Test Plan](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Plan.md), [Test Case](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Case.md), dan [Bug Report](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Bug_Report.md).
+| No | Skenario | Tag | Assertion |
+| --- | --- | --- | --- |
+| 1 | Halaman login menampilkan form login | Sanity | Judul `User Management`, heading, field Username, field Password, dan tombol Sign in tampil |
+| 2 | Tombol Show hint menampilkan kredensial default | Regression | Tombol berubah menjadi **Hide hint**, username dan password default tampil |
+| 3 | Login dengan username dan password kosong tetap di halaman login | Regression, Negative | URL tetap di halaman login dan halaman List Users tidak terbuka |
+| 4 | Login berhasil dengan kredensial dari hint | Sanity, Regression | URL menjadi `/users` dan heading **List Users** tampil |
 
-Collection Postman sesi 6 bisa langsung di-import: buka Postman, klik Import, lalu tempel link berikut https://raw.githubusercontent.com/ivong276-sys/tugas-digital-skola/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json
+## Hook yang dipakai
 
-Cara menjalankan tugas sesi 7 ada di README branch [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7).
+| Hook | Fungsi |
+| --- | --- |
+| `before()` | Membuat driver browser 1x sebelum semua skenario |
+| `beforeEach()` | Membuka halaman login dan menghapus cookie/localStorage supaya setiap skenario mulai dari kondisi bersih |
+| `afterEach()` | Menyimpan screenshot ke folder `screenshots/` jika skenario gagal |
+| `after()` | Menutup browser 1x setelah semua skenario |
+
+## Cara menjalankan
+
+Butuh Node.js dan browser yang dipakai (Chrome / Firefox / Edge).
+
+```bash
+git clone -b tugas/sesi10 https://github.com/ivong276-sys/tugas-digital-skola.git
+cd tugas-digital-skola
+npm install
+
+npm test                    # semua skenario, Chrome headed (browser tampil)
+npm run test:headless       # semua skenario, Chrome headless
+npm run test:firefox        # cross-browser: Firefox
+npm run test:edge           # cross-browser: Microsoft Edge
+npm run test:sanity         # hanya skenario bertag Sanity   (--grep)
+npm run test:regression     # hanya skenario bertag Regression (--grep)
+npm run test:negative       # hanya skenario bertag Negative  (--grep)
+npm run report-mochawesome  # semua skenario + report mochawesome
+```
+
+## Report Mochawesome
+
+Report hasil run otomatis (GitHub Actions, Chrome headless) ada di folder [`mochawesome-report`](mochawesome-report). Buka `mochawesome.html` di browser.
