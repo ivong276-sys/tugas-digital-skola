@@ -1,0 +1,29 @@
+name: Sesi 10 - Web UI Automation Advanced
+
+on:
+  push:
+    branches: [tugas/sesi10]
+    paths: ['test/**', 'package.json', '.github/workflows/sesi10-login-test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  login-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Jalankan test headless dan buat report mochawesome
+        run: npm run report-mochawesome
+      - name: Simpan report ke branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mochawesome-report
+          git commit -m "Tambah report mochawesome hasil run [skip ci]"
+          git push
