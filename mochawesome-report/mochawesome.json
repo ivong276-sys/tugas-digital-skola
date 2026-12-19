@@ -1,0 +1,176 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-19T11:46:38.368Z",
+    "end": "2026-12-19T11:46:42.406Z",
+    "duration": 4038,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cc5559c2-2910-492f-889b-aadc609f0319",
+      "title": "",
+      "fullFile": "/home/runner/work/tugas-digital-skola/tugas-digital-skola/test/belajarBareng.test.js",
+      "file": "/test/belajarBareng.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b5f171aa-59e6-432a-bdff-2a705976785b",
+          "title": "Web UI Automation - Belajar Bareng",
+          "fullFile": "/home/runner/work/tugas-digital-skola/tugas-digital-skola/test/belajarBareng.test.js",
+          "file": "/test/belajarBareng.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Web UI Automation - Belajar Bareng\"",
+              "fullTitle": "Web UI Automation - Belajar Bareng \"before all\" hook in \"Web UI Automation - Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 2126,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const options = new chrome.Options();\n// Di GitHub Actions (CI) browser dijalankan tanpa tampilan (headless)\nif (process.env.CI) {\n  options.addArguments(\"--headless=new\", \"--no-sandbox\", \"--window-size=1280,900\");\n}\ndriver = await new Builder().forBrowser(\"chrome\").setChromeOptions(options).build();",
+              "err": {},
+              "uuid": "102a20c4-71e7-4157-bb64-26e95ec1169c",
+              "parentUUID": "b5f171aa-59e6-432a-bdff-2a705976785b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Web UI Automation - Belajar Bareng\"",
+              "fullTitle": "Web UI Automation - Belajar Bareng \"after all\" hook in \"Web UI Automation - Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 53,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "7c601ce3-a772-409b-b5bd-905a0a0e8abc",
+              "parentUUID": "b5f171aa-59e6-432a-bdff-2a705976785b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login berhasil dengan akun yang valid",
+              "fullTitle": "Web UI Automation - Belajar Bareng Login berhasil dengan akun yang valid",
+              "timedOut": false,
+              "duration": 815,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(BASE_URL);\n// Assert: judul halaman login\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"User Management\");\n// Action: isi username dan password, lalu klik Sign in\nconst usernameInput = await driver.wait(until.elementLocated(locator.inputUsername), 60000);\nconst passwordInput = await driver.findElement(locator.inputPassword);\nconst loginButton = await driver.findElement(locator.buttonSignIn);\nawait usernameInput.sendKeys(\"belajarbareng\");\nawait passwordInput.sendKeys(\"belajarbareng\");\nawait loginButton.click();\n// Assert: user masuk ke halaman List Users\nawait driver.wait(until.urlContains(\"/users\"), 30000);\nconst headingListUsers = await driver.wait(until.elementLocated(locator.headingListUsers), 30000);\nassert.strictEqual(await headingListUsers.isDisplayed(), true);\nassert.strictEqual(await driver.getCurrentUrl(), BASE_URL + \"users\");",
+              "err": {},
+              "uuid": "5f082584-ae77-4fc7-8052-8b2b3b1b4729",
+              "parentUUID": "b5f171aa-59e6-432a-bdff-2a705976785b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add user berhasil dengan data yang valid",
+              "fullTitle": "Web UI Automation - Belajar Bareng Add user berhasil dengan data yang valid",
+              "timedOut": false,
+              "duration": 1016,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Action: buka form Add Users\nawait driver.findElement(locator.buttonAdd).click();\nawait driver.wait(until.urlContains(\"/add\"), 30000);\nconst headingAddUsers = await driver.wait(until.elementLocated(locator.headingAddUsers), 30000);\nassert.strictEqual(await headingAddUsers.isDisplayed(), true);\n// Action: isi username dan age, lalu klik Submit\nawait driver.findElement(locator.inputUsername).sendKeys(userBaru.username);\nawait driver.findElement(locator.inputAge).sendKeys(userBaru.age);\nawait driver.findElement(locator.buttonSubmit).click();\n// Assert: notifikasi sukses tampil dengan nama user yang ditambahkan\nconst notifikasi = await driver.wait(until.elementLocated(locator.notifikasi), 30000);\nawait driver.wait(until.elementIsVisible(notifikasi), 15000);\nassert.strictEqual(await notifikasi.isDisplayed(), true);\nassert.strictEqual((await notifikasi.getText()).trim(), \"User successfully added, Hi \" + userBaru.username + \"!\");",
+              "err": {},
+              "uuid": "2ee9282a-b71f-4ece-b4a8-cae5eadb96b0",
+              "parentUUID": "b5f171aa-59e6-432a-bdff-2a705976785b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add user tidak bisa disubmit jika form kosong",
+              "fullTitle": "Web UI Automation - Belajar Bareng Add user tidak bisa disubmit jika form kosong",
+              "timedOut": false,
+              "duration": 23,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Setelah submit berhasil, form kembali kosong\nconst usernameInput = await driver.findElement(locator.inputUsername);\nconst ageInput = await driver.findElement(locator.inputAge);\nassert.strictEqual(await usernameInput.getAttribute(\"value\"), \"\");\nassert.strictEqual(await ageInput.getAttribute(\"value\"), \"\");\n// Assert: tombol Submit nonaktif ketika form kosong\nconst submitButton = await driver.findElement(locator.buttonSubmit);\nassert.strictEqual(await submitButton.isEnabled(), false);",
+              "err": {},
+              "uuid": "7d872162-a9c6-4f44-829b-53797b2e5f8a",
+              "parentUUID": "b5f171aa-59e6-432a-bdff-2a705976785b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5f082584-ae77-4fc7-8052-8b2b3b1b4729",
+            "2ee9282a-b71f-4ece-b4a8-cae5eadb96b0",
+            "7d872162-a9c6-4f44-829b-53797b2e5f8a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1854,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 10000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
