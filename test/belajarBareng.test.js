@@ -19,7 +19,7 @@ const locator = {
   headingAddUsers: By.xpath("//h2[normalize-space()='Add Users']"),
   inputAge: By.xpath("//input[@placeholder='Age']"),
   buttonSubmit: By.xpath("//button[normalize-space()='Submit']"),
-  notifikasi: By.xpath("//*[@role='alert']//*[contains(text(),'User successfully added')]"),
+  notifikasi: By.xpath("//*[@role='alert'][contains(.,'User successfully added')]"),
 };
 
 // Username acak (huruf saja, 10 karakter) supaya data user baru selalu unik
@@ -80,8 +80,9 @@ describe("Web UI Automation - Belajar Bareng", function () {
 
     // Assert: notifikasi sukses tampil dengan nama user yang ditambahkan
     const notifikasi = await driver.wait(until.elementLocated(locator.notifikasi), 30000);
+    await driver.wait(until.elementIsVisible(notifikasi), 15000);
     assert.strictEqual(await notifikasi.isDisplayed(), true);
-    assert.strictEqual(await notifikasi.getText(), `User successfully added, Hi ${userBaru.username}!`);
+    assert.strictEqual((await notifikasi.getText()).trim(), "User successfully added, Hi " + userBaru.username + "!");
   });
 
   it("Add user tidak bisa disubmit jika form kosong", async function () {
