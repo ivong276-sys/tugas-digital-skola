@@ -1,0 +1,25 @@
+{
+  "name": "sesi10-web-ui-automation-advanced",
+  "version": "1.0.0",
+  "description": "Homework Web UI Automation Advanced Part 1 - halaman login belajar-bareng.onrender.com (Vontya Putri Aulia)",
+  "scripts": {
+    "test": "mocha test --timeout 60000",
+    "test:headless": "cross-env HEADLESS=true mocha test --timeout 60000",
+    "test:firefox": "cross-env BROWSER=firefox mocha test --timeout 60000",
+    "test:edge": "cross-env BROWSER=MicrosoftEdge mocha test --timeout 60000",
+    "test:sanity": "mocha test --timeout 60000 --grep Sanity",
+    "test:regression": "mocha test --timeout 60000 --grep Regression",
+    "test:negative": "mocha test --timeout 60000 --grep Negative",
+    "report-mochawesome": "mocha test --timeout 60000 --reporter mochawesome"
+  },
+  "author": "Vontya Putri Aulia",
+  "license": "ISC",
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3"
+  }
+}
