@@ -1,0 +1,23 @@
+{
+  "name": "sesi11-web-ui-automation-pom",
+  "version": "1.0.0",
+  "description": "Homework Web UI Automation Advanced Part 2 - POM dan Visual Regression saucedemo (Vontya Putri Aulia)",
+  "scripts": {
+    "test": "mocha specs --timeout 60000",
+    "test:headless": "cross-env HEADLESS=true mocha specs --timeout 60000",
+    "test:update-baseline": "cross-env UPDATE_BASELINE=true mocha specs --timeout 60000",
+    "report-mochawesome": "mocha specs --timeout 60000 --reporter mochawesome"
+  },
+  "author": "Vontya Putri Aulia",
+  "license": "ISC",
+  "dependencies": {
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0",
+    "selenium-webdriver": "^4.27.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3"
+  }
+}
