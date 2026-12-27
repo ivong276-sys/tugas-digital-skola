@@ -3,7 +3,7 @@ name: Sesi 11 - POM dan Visual Regression
 on:
   push:
     branches: [tugas/sesi11]
-    paths: ['specs/**', 'page/**', 'locator/**', 'utilities/**', 'package.json', '.github/workflows/sesi11-pom-visual.yml']
+    paths: ['specs/**', 'page/**', 'locator/**', 'utilities/**', 'package.json', 'screenshots/baseline/**', '.github/workflows/sesi11-pom-visual.yml']
   workflow_dispatch:
 
 permissions:
