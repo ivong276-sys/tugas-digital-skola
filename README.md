@@ -1,21 +1,70 @@
-# Tugas Digital Skola
+# Homework Web UI Automation Advanced - Part 2
 
-Repository pengumpulan tugas (homework) bootcamp Digital Skola atas nama Vontya Putri Aulia.
+Nama: **Vontya Putri Aulia**
 
-Setiap tugas disimpan di branch terpisah sesuai sesinya. Klik nama file untuk langsung membuka tugas.
+Automation test halaman login [Swag Labs](https://www.saucedemo.com/) menggunakan **Selenium WebDriver** dan **Mocha** dengan pola **Page Object Model (POM)**, ditambah **visual regression** (pixelmatch + pngjs) di setiap test case.
 
-| Sesi | Branch | File tugas |
-| --- | --- | --- |
-| Sesi 2: Testing and Bug Management | [tugas/sesi2](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi2) | [sesi2_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/sesi2_vontya_putri_aulia.pdf) |
-| Sesi 3: Programming Fundamental | [tugas/sesi3](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi3) | [sesi3_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi3/sesi3_vontya_putri_aulia.pdf) |
-| Sesi 4: Programming Advanced | [tugas/sesi4](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi4) | [sesi4_vontya_putri_aulia.pdf](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi4/sesi4_vontya_putri_aulia.pdf) |
-| Sesi 6: API Testing (Postman) | [tugas/sesi6](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi6) | [sesi6_vontya_putri_aulia.postman_collection.json](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json) |
-| Sesi 7: API Automation (Mocha) | [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7) | [tests/api.test.js](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi7/tests/api.test.js) |
+## Struktur project (POM)
 
-Tugas sesi 5 (Online Repository) adalah repository ini sendiri.
+```
+locator/
+  LoginPage.locator.js       selector halaman login
+  InventoryPage.locator.js   selector halaman Products
+  LocatorHelper.js           mengubah { type, value } menjadi By
+page/
+  LoginPage.js               getter element dan action halaman login
+  InventoryPage.js           getter dan action halaman Products
+  ScreenshotPage.js          full screenshot dan element screenshot
+specs/
+  Login.spec.js              test case dan assertion
+utilities/
+  VisualRegressionHelper.js  membandingkan screenshot current dengan baseline
+screenshots/
+  baseline/                  gambar acuan
+  current/                   screenshot hasil run terbaru
+  diff/                      perbedaan baseline dan current
+```
 
-Dokumen pendukung tugas sesi 2 ada di branch tugas/sesi2: [Test Plan](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Plan.md), [Test Case](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Test_Case.md), dan [Bug Report](https://github.com/ivong276-sys/tugas-digital-skola/blob/tugas/sesi2/Bug_Report.md).
+Alur: **specs -> page -> locator**
 
-Collection Postman sesi 6 bisa langsung di-import: buka Postman, klik Import, lalu tempel link berikut https://raw.githubusercontent.com/ivong276-sys/tugas-digital-skola/tugas/sesi6/sesi6_vontya_putri_aulia.postman_collection.json
+## Test case
 
-Cara menjalankan tugas sesi 7 ada di README branch [tugas/sesi7](https://github.com/ivong276-sys/tugas-digital-skola/tree/tugas/sesi7).
+| No | Jenis | Test case | Assertion | Visual regression |
+| --- | --- | --- | --- | --- |
+| 1 | Positive | Login success dengan `standard_user` | URL `inventory.html`, judul halaman **Products**, ikon keranjang tampil | `login_success.png` |
+| 2 | Negative | Login dengan invalid username | Pesan error *Username and password do not match any user in this service*, tetap di halaman login | `login_invalid_username.png` |
+| 3 | Negative | Login dengan wrong password | Pesan error *Username and password do not match any user in this service*, tetap di halaman login | `login_wrong_password.png` |
+| 4 | Negative | Login dengan `locked_out_user` | Pesan error *Sorry, this user has been locked out.*, tetap di halaman login | `login_locked_out_user.png` |
+
+Password demo diambil langsung dari teks **Password for all users** di halaman login, jadi tidak ditulis di dalam script.
+
+## Visual regression
+
+Setiap test mengambil full screenshot ke `screenshots/current/`, lalu `VisualRegressionHelper` membandingkannya dengan `screenshots/baseline/`:
+
+- Jika baseline belum ada, screenshot current disimpan sebagai baseline baru.
+- Jika baseline ada, pixelmatch menghitung pixel yang berbeda (threshold 0.1) dan menyimpan gambar perbedaannya di `screenshots/diff/`.
+- Test lulus jika pixel yang berbeda maksimal 0.5% dan ukuran gambar sama. Jika lebih, assertion visual gagal.
+
+Baseline di repository dibuat oleh GitHub Actions (Chrome headless, ukuran jendela 1280x900).
+
+## Cara menjalankan
+
+Butuh Node.js dan Google Chrome.
+
+```bash
+git clone -b tugas/sesi11 https://github.com/ivong276-sys/tugas-digital-skola.git
+cd tugas-digital-skola
+npm install
+
+npm test                      # Chrome tampil (headed)
+npm run test:headless         # Chrome headless
+npm run test:update-baseline  # membuat ulang baseline dari screenshot saat ini
+npm run report-mochawesome    # menjalankan test + report mochawesome
+```
+
+Catatan: tampilan font di Windows/Mac bisa sedikit berbeda dengan Linux. Jika menjalankan di laptop sendiri untuk pertama kali, jalankan `npm run test:update-baseline` dulu supaya baseline sesuai dengan komputer tersebut.
+
+## Hasil run
+
+Report mochawesome ada di folder [`mochawesome-report`](mochawesome-report) dan riwayat run ada di tab **Actions**.
