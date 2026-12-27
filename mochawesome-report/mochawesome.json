@@ -1,0 +1,213 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-27T13:43:20.803Z",
+    "end": "2026-12-27T13:43:25.748Z",
+    "duration": 4945,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "178a01ac-ae38-4c41-a732-fd46da918d7c",
+      "title": "",
+      "fullFile": "/home/runner/work/tugas-digital-skola/tugas-digital-skola/specs/Login.spec.js",
+      "file": "/specs/Login.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b459f2b9-533e-4789-ace2-7808980be25f",
+          "title": "Login Tests - Swag Labs (saucedemo)",
+          "fullFile": "/home/runner/work/tugas-digital-skola/tugas-digital-skola/specs/Login.spec.js",
+          "file": "/specs/Login.spec.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) \"before all\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "timedOut": false,
+              "duration": 1909,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const options = new chrome.Options();\n// Ukuran jendela tetap supaya screenshot selalu sama ukurannya\noptions.addArguments(\"--window-size=1280,900\", \"--hide-scrollbars\", \"--force-device-scale-factor=1\");\nif (process.env.CI || process.env.HEADLESS === \"true\") {\n  options.addArguments(\"--headless=new\", \"--no-sandbox\");\n}\ndriver = await new Builder().forBrowser(\"chrome\").setChromeOptions(options).build();\nloginPage = new LoginPage(driver);\ninventoryPage = new InventoryPage(driver);\nscreenshotAction = new ScreenshotPage(driver);\nvisualRegression = new VisualRegressionHelper({ threshold: 0.1, maxDiffPercentage: 0.5 });\n// Password demo diambil dari teks \"Password for all users\" di halaman login\nawait loginPage.open();\npassword = await loginPage.getDemoPassword();",
+              "err": {},
+              "uuid": "eb09be7b-8383-4317-b4ab-6bf7e0c2c494",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) \"before each\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "timedOut": false,
+              "duration": 28,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Mulai setiap test dari halaman login dengan sesi bersih\nawait driver.manage().deleteAllCookies();\nawait loginPage.open();",
+              "err": {},
+              "uuid": "742eabd3-4c6e-4a11-937b-543301d36b9c",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) \"after all\" hook in \"Login Tests - Swag Labs (saucedemo)\"",
+              "timedOut": false,
+              "duration": 52,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "c6ab9c2b-348c-454b-8da6-1bb985c47808",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Positive - login success dengan standard_user",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) Positive - login success dengan standard_user",
+              "timedOut": false,
+              "duration": 874,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await loginPage.login(\"standard_user\", password);\nawait inventoryPage.waitUntilOpened();\nassert.strictEqual(await driver.getCurrentUrl(), \"https://www.saucedemo.com/inventory.html\");\nassert.strictEqual(await inventoryPage.getTitle(), \"Products\");\nassert.strictEqual(await inventoryPage.isCartDisplayed(), true);\nawait checkVisual(\"login_success.png\");",
+              "err": {},
+              "uuid": "72c905ce-136a-409c-805d-5afdc310d6ab",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Negative - login dengan invalid username",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) Negative - login dengan invalid username",
+              "timedOut": false,
+              "duration": 668,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await loginPage.login(\"invalid_user\", password);\nassert.strictEqual(await loginPage.getErrorMessage(), ERROR_NOT_MATCH);\nassert.strictEqual(await driver.getCurrentUrl(), \"https://www.saucedemo.com/\");\nawait checkVisual(\"login_invalid_username.png\");",
+              "err": {},
+              "uuid": "f2e0c985-092a-4f02-892b-1e99a57dc7c6",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Negative - login dengan wrong password",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) Negative - login dengan wrong password",
+              "timedOut": false,
+              "duration": 654,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await loginPage.login(\"standard_user\", \"wrong_password\");\nassert.strictEqual(await loginPage.getErrorMessage(), ERROR_NOT_MATCH);\nassert.strictEqual(await driver.getCurrentUrl(), \"https://www.saucedemo.com/\");\nawait checkVisual(\"login_wrong_password.png\");",
+              "err": {},
+              "uuid": "85b40cc7-3093-4970-9030-35ee6455bee7",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Negative - login dengan locked_out_user",
+              "fullTitle": "Login Tests - Swag Labs (saucedemo) Negative - login dengan locked_out_user",
+              "timedOut": false,
+              "duration": 657,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await loginPage.login(\"locked_out_user\", password);\nassert.strictEqual(await loginPage.getErrorMessage(), ERROR_LOCKED_OUT);\nassert.strictEqual(await driver.getCurrentUrl(), \"https://www.saucedemo.com/\");\nawait checkVisual(\"login_locked_out_user.png\");",
+              "err": {},
+              "uuid": "9abfa013-4156-456e-acb5-d55ca83772fe",
+              "parentUUID": "b459f2b9-533e-4789-ace2-7808980be25f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "72c905ce-136a-409c-805d-5afdc310d6ab",
+            "f2e0c985-092a-4f02-892b-1e99a57dc7c6",
+            "85b40cc7-3093-4970-9030-35ee6455bee7",
+            "9abfa013-4156-456e-acb5-d55ca83772fe"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2853,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
